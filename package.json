@@ -1,0 +1,10 @@
+{
+  "name": "entailment-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Entailment-focused language and relational generalization benchmark lab.",
+  "type": "module",
+  "scripts": {
+    "test": "node -e \"console.log('entailment-lab scaffold ok')\""
+  }
+}
