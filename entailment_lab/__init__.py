@@ -2,6 +2,24 @@
 
 from __future__ import annotations
 
+from entailment_lab.lrffc import (
+    LRFFC_RUNG_SPECS,
+    FfcType,
+    LrffcAgent,
+    LrffcEpisode,
+    LrffcFormatMode,
+    LrffcReport,
+    LrffcRung,
+    LrffcRungReport,
+    LrffcRungSpec,
+    LrffcSuite,
+    PresentationStyle,
+    assert_lrffc_disjoint,
+    build_all_lrffc_suites,
+    build_lrffc_suite,
+    evaluate_lrffc,
+    format_lrffc_report,
+)
 from entailment_lab.vpmts import (
     VPMTS_RUNG_SPECS,
     RungReport,
@@ -18,6 +36,17 @@ from entailment_lab.vpmts import (
 )
 
 __all__ = [
+    "FfcType",
+    "LRFFC_RUNG_SPECS",
+    "LrffcAgent",
+    "LrffcEpisode",
+    "LrffcFormatMode",
+    "LrffcReport",
+    "LrffcRung",
+    "LrffcRungReport",
+    "LrffcRungSpec",
+    "LrffcSuite",
+    "PresentationStyle",
     "RungReport",
     "RungSpec",
     "VPMTS_RUNG_SPECS",
@@ -26,8 +55,13 @@ __all__ = [
     "VpmtsReport",
     "VpmtsRung",
     "VpmtsSuite",
+    "assert_lrffc_disjoint",
     "assert_vpmts_disjoint",
+    "build_all_lrffc_suites",
+    "build_lrffc_suite",
     "build_vpmts_suite",
+    "evaluate_lrffc",
     "evaluate_vpmts",
+    "format_lrffc_report",
     "format_vpmts_report",
 ]

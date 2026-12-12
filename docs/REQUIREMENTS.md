@@ -31,3 +31,26 @@ After base word-prediction training on plain text, a model is briefly taught the
 - **Similar distractors:** Semantically close domain neighbors (e.g., for `scissors -> cut`, similar distractors include `glue`, `tape`, `fold`).
 - **Generalized Non-Identical (`Level 3`):** Evaluated strictly on items disjoint from the brief Non-Identical teaching split (`assert_vpmts_disjoint`).
 - **Mastery scoring:** An item counts as mastered when the model achieves >= 80% accuracy across repeated randomized trials of that item. A rung passes when `mastered_items >= target_items`.
+
+---
+
+## Category 2: LRFFC (Listener Responding by Function, Feature, and Class)
+
+Plain-text (words only, no pictures) adaptation of VB-MAPP LRFFC Levels 2A–2D. After word-prediction pretraining on plain-text sentences exposing Class, Function, and Feature, a model receives a brief LRFFC teaching split and is evaluated on strictly held-out items across 4 progressive rungs:
+
+| Rung | Items to Master | Cue Type | Array Size | Cues per Item |
+| --- | ---: | --- | ---: | ---: |
+| **Level 2A** | 5 | Food/drink fill-ins (`You eat ...`, `You drink ...`) | 5 (1 target + 4 non-food/non-drink) | 1 |
+| **Level 2B** | 25 | LRFFC fill-in statements of any type (Function, Feature, Class) | 8 | 1 |
+| **Level 2C** | 25 | Verb-noun `what`, `which`, and `who` questions | 10 (array or plain-text book passage) | 1 |
+| **Level 2D** | 25 | 3 independent verbal statements per item (Class, Function, Feature) | 10 | 3 |
+
+### Specific Rules
+- **Words only (no pictures):** All cues, choice arrays, and "book" passages are plain text.
+- **Unambiguity invariant:** Every cue carries semantic `conflict_tags`; distractors are filtered to be strictly tag-disjoint from the cue so every trial has exactly one valid answer (e.g., Level 2A always pairs a food/drink target with 4 non-food, non-drink distractors; `"Find an animal."` never includes another animal).
+- **Three formatting modes (`LrffcFormatMode`):**
+  - `clean_only`: Shuffled numbered rows across all 4 rungs (`2A–2D`).
+  - `progressive_array`: Clean shuffled rows in `2A`/`2B`, messy unstructured arrays in `2C`/`2D`.
+  - `progressive_with_book` (default): Clean shuffled rows in `2A`/`2B`, a mix of messy 10-word arrays and neutral 2–3 sentence plain-text "book" passages in `2C`, and messy arrays in `2D`.
+- **Level 2D independent multi-statement mastery:** For each of the 25 items, Class, Function, and Feature statements are presented independently across shuffled trials. An item counts as mastered only when all 3 statements independently meet `>= 80%` accuracy.
+- **Strict train/eval separation:** Brief teaching items never overlap any LRFFC evaluation rung (`assert_lrffc_disjoint`).
