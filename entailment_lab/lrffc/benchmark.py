@@ -1,4 +1,4 @@
-"""VB-MAPP LRFFC 4-rung episode generator, clean/messy/book formatters, and disjointness guard."""
+"""VB-MAPP LRFFC 9-rung (Levels 2A-2D & 3A-3F) episode generator, formatters, and disjointness guard."""
 
 from __future__ import annotations
 
@@ -13,15 +13,29 @@ from entailment_lab.lrffc.items import (
     LrffcItem,
     build_lrffc_word_prediction_corpus,
 )
+from entailment_lab.lrffc.level3 import (
+    LRFFC_ACCUMULATED_ITEMS,
+    LRFFC_COMPOUND_ITEMS,
+    LRFFC_TOPICS,
+    AccumulatedLrffcItem,
+    CompoundLrffcItem,
+    LrffcTopic,
+    build_lrffc_level3_corpus,
+)
 
 
 class LrffcRung(StrEnum):
-    """Progressive 4-rung VB-MAPP LRFFC ladder (Levels 2A through 2D)."""
+    """Progressive 9-rung VB-MAPP LRFFC ladder (Levels 2A-2D and 3A, 3B, 3C, 3E, 3F)."""
 
     LEVEL_2A = "level_2a"
     LEVEL_2B = "level_2b"
     LEVEL_2C = "level_2c"
     LEVEL_2D = "level_2d"
+    LEVEL_3A = "level_3a"
+    LEVEL_3B = "level_3b"
+    LEVEL_3C = "level_3c"
+    LEVEL_3E = "level_3e"
+    LEVEL_3F = "level_3f"
 
 
 class PresentationStyle(StrEnum):
@@ -33,7 +47,7 @@ class PresentationStyle(StrEnum):
 
 
 class LrffcFormatMode(StrEnum):
-    """Suite-wide formatting configuration covering all three presentation options."""
+    """Suite-wide formatting configuration covering all three Level 2 presentation options."""
 
     CLEAN_ONLY = "clean_only"
     PROGRESSIVE_ARRAY = "progressive_array"
@@ -49,7 +63,7 @@ class LrffcRungSpec:
     target_items: int
     array_size: int
     cues_per_item: int
-    cue_kind: str  # "consumable_fill_in" | "fill_in" | "wh_question" | "three_statements"
+    cue_kind: str
 
 
 LRFFC_RUNG_SPECS: tuple[LrffcRungSpec, ...] = (
@@ -85,10 +99,66 @@ LRFFC_RUNG_SPECS: tuple[LrffcRungSpec, ...] = (
         cues_per_item=3,
         cue_kind="three_statements",
     ),
+    LrffcRungSpec(
+        rung=LrffcRung.LEVEL_3A,
+        label="Level 3A (25 WH-questions, array of 10 with 3 similar distractors)",
+        target_items=25,
+        array_size=10,
+        cues_per_item=1,
+        cue_kind="wh_with_similar",
+    ),
+    LrffcRungSpec(
+        rung=LrffcRung.LEVEL_3B,
+        label="Level 3B (25 2-component LRFFC tasks from book passage, array of 10)",
+        target_items=25,
+        array_size=10,
+        cues_per_item=1,
+        cue_kind="two_component_book",
+    ),
+    LrffcRungSpec(
+        rung=LrffcRung.LEVEL_3C,
+        label="Level 3C (25 3-component WH-questions from book passage, array of 10)",
+        target_items=25,
+        array_size=10,
+        cues_per_item=1,
+        cue_kind="three_component_book",
+    ),
+    LrffcRungSpec(
+        rung=LrffcRung.LEVEL_3E,
+        label="Level 3E (25 topics x 4 rotating LRFFC questions from book passage, array of 10)",
+        target_items=25,
+        array_size=10,
+        cues_per_item=4,
+        cue_kind="rotating_topic_book",
+    ),
+    LrffcRungSpec(
+        rung=LrffcRung.LEVEL_3F,
+        label="Level 3F (1000 distinct accumulated LRFFC responses, array of 10)",
+        target_items=1000,
+        array_size=10,
+        cues_per_item=1,
+        cue_kind="accumulated_1000",
+    ),
 )
 
 _SPEC_BY_RUNG: dict[LrffcRung, LrffcRungSpec] = {spec.rung: spec for spec in LRFFC_RUNG_SPECS}
 _MESSY_SEPARATORS: tuple[str, ...] = ("   |  ", "  // ", "   ·   ", " ;  ", "   --  ", "\n    ", "\n ")
+_DOMAIN_BROAD_TAGS: frozenset[str] = frozenset(
+    {
+        "food",
+        "drink",
+        "consumable",
+        "liquid",
+        "animal",
+        "person",
+        "helper",
+        "vehicle",
+        "tool",
+        "clothing",
+        "wearable",
+        "household",
+    }
+)
 
 _BOOK_OPENERS: tuple[str, ...] = (
     "On the open page you spot {group}.",
@@ -113,7 +183,7 @@ class LrffcEpisode:
 
     rung: LrffcRung
     item_id: str
-    cue_id: str  # "consumable" | "fill_in" | "wh" | "class" | "function" | "feature"
+    cue_id: str
     cue_text: str
     ffc_type: FfcType
     wh_word: str | None
@@ -123,17 +193,22 @@ class LrffcEpisode:
     target_word: str
     presentation: PresentationStyle
     prompt: str
+    similar_indices: tuple[int, ...] = ()
+    partial_match_indices: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True)
 class LrffcSuite:
-    """Complete LRFFC benchmark bundle: corpus, brief teaching split, and 4 eval rungs."""
+    """Complete LRFFC benchmark bundle: corpus, brief teaching split, and all 9 eval rungs."""
 
     seed: int
     trials_per_item: int
     format_mode: LrffcFormatMode
     word_prediction_corpus: tuple[str, ...]
     teach_items: tuple[LrffcItem, ...]
+    teach_compound_items: tuple[CompoundLrffcItem, ...]
+    teach_topics: tuple[LrffcTopic, ...]
+    teach_accumulated_items: tuple[AccumulatedLrffcItem, ...]
     teach_episodes: tuple[LrffcEpisode, ...]
     eval_rungs: dict[LrffcRung, tuple[LrffcEpisode, ...]]
 
@@ -157,7 +232,6 @@ def format_book_passage(choices: tuple[str, ...], rng: random.Random) -> str:
         s2 = rng.choice(_BOOK_CLOSERS).format(group=_join_prose_list(choices[split:]))
         return f"{s1}\n{s2}"
 
-    # Split 7+ words evenly across 3 neutral sentences (e.g., 10 -> 4, 3, 3; 8 -> 3, 3, 2)
     c1 = (n + 2) // 3
     c2 = (n - c1 + 1) // 2
     s1 = rng.choice(_BOOK_OPENERS).format(group=_join_prose_list(choices[:c1]))
@@ -174,7 +248,6 @@ def format_lrffc_choices(choices: tuple[str, ...], style: PresentationStyle, rng
     if style == PresentationStyle.PASSAGE:
         return format_book_passage(choices, rng)
 
-    # Messy array: remove consistent row/positional structure via irregular indentation & separators.
     parts: list[str] = []
     lead_pad = " " * rng.randint(0, 5)
     parts.append(f"{lead_pad}{choices[0]}")
@@ -195,6 +268,10 @@ def _resolve_presentation(
     format_mode: LrffcFormatMode,
     trial_counter: int,
 ) -> PresentationStyle:
+    # Levels 3B, 3C, and 3E explicitly test book-passage selection per VB-MAPP Level 3.
+    if rung in (LrffcRung.LEVEL_3B, LrffcRung.LEVEL_3C, LrffcRung.LEVEL_3E):
+        return PresentationStyle.PASSAGE
+
     if format_mode == LrffcFormatMode.CLEAN_ONLY:
         return PresentationStyle.CLEAN
 
@@ -204,7 +281,6 @@ def _resolve_presentation(
     if format_mode == LrffcFormatMode.PROGRESSIVE_ARRAY:
         return PresentationStyle.MESSY
 
-    # PROGRESSIVE_WITH_BOOK: mix messy arrays and plain-text book passages in Level 2C; messy in 2D.
     if rung == LrffcRung.LEVEL_2C:
         return PresentationStyle.PASSAGE if (trial_counter % 2 == 1) else PresentationStyle.MESSY
     return PresentationStyle.MESSY
@@ -221,7 +297,6 @@ def _build_episode(
     style: PresentationStyle,
     rng: random.Random,
 ) -> LrffcEpisode:
-    # Unambiguity guard: distractors MUST NOT share any semantic conflict tag with the cue.
     distractor_pool = [
         other.word
         for other in all_items
@@ -236,13 +311,11 @@ def _build_episode(
 
     rng.shuffle(distractor_pool)
     selected_distractors = distractor_pool[:need]
-    tagged_choices: list[tuple[str, bool]] = [(item.word, True), *((w, False) for w in selected_distractors)]
-
-    # Always shuffle choice positions across clean, messy, and passage presentations.
+    tagged_choices: list[tuple[str, str]] = [(item.word, "target"), *((w, "unrelated") for w in selected_distractors)]
     rng.shuffle(tagged_choices)
 
     choices = tuple(w for w, _ in tagged_choices)
-    target_index = next(i for i, (_, is_target) in enumerate(tagged_choices) if is_target)
+    target_index = next(i for i, (_, tag) in enumerate(tagged_choices) if tag == "target")
     formatted_body = format_lrffc_choices(choices, style=style, rng=rng)
     prompt = _format_prompt(cue.text, formatted_body, style=style)
 
@@ -257,6 +330,259 @@ def _build_episode(
         choices=choices,
         target_index=target_index,
         target_word=item.word,
+        presentation=style,
+        prompt=prompt,
+    )
+
+
+def _build_l3a_episode(
+    *,
+    item: LrffcItem,
+    all_items: tuple[LrffcItem, ...],
+    style: PresentationStyle,
+    rng: random.Random,
+    array_size: int = 10,
+    num_similar: int = 3,
+) -> LrffcEpisode:
+    """Level 3A: WH-question in an array of 10 containing exactly 3 same-domain similar distractors."""
+    cue = item.wh_cue
+    specific_tags = cue.conflict_tags - _DOMAIN_BROAD_TAGS
+    if not specific_tags:
+        specific_tags = cue.conflict_tags
+
+    similar_pool = [
+        other.word
+        for other in all_items
+        if other.item_id != item.item_id
+        and other.domain == item.domain
+        and other.tags.isdisjoint(specific_tags)
+    ]
+    unrelated_pool = [
+        other.word
+        for other in all_items
+        if other.domain != item.domain and other.tags.isdisjoint(specific_tags)
+    ]
+    if len(similar_pool) < num_similar:
+        raise ValueError(
+            f"Level 3A needs {num_similar} similar distractors for {item.item_id}, found {len(similar_pool)}"
+        )
+    need_unrelated = array_size - 1 - num_similar
+    if len(unrelated_pool) < need_unrelated:
+        raise ValueError(
+            f"Level 3A needs {need_unrelated} unrelated distractors for {item.item_id}, found {len(unrelated_pool)}"
+        )
+
+    rng.shuffle(similar_pool)
+    rng.shuffle(unrelated_pool)
+    tagged: list[tuple[str, str]] = [
+        (item.word, "target"),
+        *((w, "similar") for w in similar_pool[:num_similar]),
+        *((w, "unrelated") for w in unrelated_pool[:need_unrelated]),
+    ]
+    rng.shuffle(tagged)
+
+    choices = tuple(w for w, _ in tagged)
+    target_index = next(i for i, (_, tag) in enumerate(tagged) if tag == "target")
+    similar_indices = tuple(i for i, (_, tag) in enumerate(tagged) if tag == "similar")
+    formatted_body = format_lrffc_choices(choices, style=style, rng=rng)
+    prompt = _format_prompt(cue.text, formatted_body, style=style)
+
+    return LrffcEpisode(
+        rung=LrffcRung.LEVEL_3A,
+        item_id=item.item_id,
+        cue_id="wh_similar",
+        cue_text=cue.text,
+        ffc_type=cue.ffc_type,
+        wh_word=cue.wh_word,
+        conflict_tags=specific_tags,
+        choices=choices,
+        target_index=target_index,
+        target_word=item.word,
+        presentation=style,
+        prompt=prompt,
+        similar_indices=similar_indices,
+    )
+
+
+def _build_compound_episode(
+    *,
+    rung: LrffcRung,
+    item: CompoundLrffcItem,
+    all_compound_items: tuple[CompoundLrffcItem, ...],
+    rng: random.Random,
+    array_size: int = 10,
+) -> LrffcEpisode:
+    """Level 3B (2-component) or Level 3C (3-component) book-passage trial with partial-match lures."""
+    if rung == LrffcRung.LEVEL_3B:
+        cue_text = item.comp2_cue
+        req_tags = item.comp2_required_tags
+        cue_id = "comp2"
+        wh_word = None
+    else:
+        cue_text = item.comp3_cue
+        req_tags = item.comp3_required_tags
+        cue_id = "comp3"
+        wh_word = "which"
+
+    # Partial-match lures match 1..k-1 required tags (strictly NOT all required tags!).
+    partial_pool = [
+        other.word
+        for other in all_compound_items
+        if other.item_id != item.item_id
+        and bool(other.tags & req_tags)
+        and not (req_tags <= other.tags)
+    ]
+    unrelated_pool = [
+        other.word
+        for other in all_compound_items
+        if other.item_id != item.item_id and other.tags.isdisjoint(req_tags)
+    ]
+    rng.shuffle(partial_pool)
+    rng.shuffle(unrelated_pool)
+
+    num_partial = min(3, len(partial_pool))
+    need_unrelated = array_size - 1 - num_partial
+    if len(unrelated_pool) < need_unrelated:
+        extra = partial_pool[num_partial : num_partial + (need_unrelated - len(unrelated_pool))]
+        chosen_partial = partial_pool[:num_partial] + extra
+        chosen_unrelated = unrelated_pool
+    else:
+        chosen_partial = partial_pool[:num_partial]
+        chosen_unrelated = unrelated_pool[:need_unrelated]
+
+    tagged: list[tuple[str, str]] = [
+        (item.word, "target"),
+        *((w, "partial") for w in chosen_partial),
+        *((w, "unrelated") for w in chosen_unrelated),
+    ]
+    if len(tagged) != array_size:
+        raise ValueError(f"Expected {array_size} choices for {rung} / {item.item_id}, got {len(tagged)}")
+    rng.shuffle(tagged)
+
+    choices = tuple(w for w, _ in tagged)
+    target_index = next(i for i, (_, tag) in enumerate(tagged) if tag == "target")
+    partial_indices = tuple(i for i, (_, tag) in enumerate(tagged) if tag == "partial")
+    style = PresentationStyle.PASSAGE
+    formatted_body = format_lrffc_choices(choices, style=style, rng=rng)
+    prompt = _format_prompt(cue_text, formatted_body, style=style)
+
+    return LrffcEpisode(
+        rung=rung,
+        item_id=item.item_id,
+        cue_id=cue_id,
+        cue_text=cue_text,
+        ffc_type=FfcType.FEATURE,
+        wh_word=wh_word,
+        conflict_tags=req_tags,
+        choices=choices,
+        target_index=target_index,
+        target_word=item.word,
+        presentation=style,
+        prompt=prompt,
+        partial_match_indices=partial_indices,
+    )
+
+
+def _build_topic_episode(
+    *,
+    topic: LrffcTopic,
+    q_idx: int,
+    all_topics: tuple[LrffcTopic, ...],
+    rng: random.Random,
+    array_size: int = 10,
+) -> LrffcEpisode:
+    """Level 3E: one rotating topic question with the 3 sibling topic answers as lures in a book passage."""
+    q = topic.questions[q_idx]
+    sibling_words = [other_q.target_word for i, other_q in enumerate(topic.questions) if i != q_idx]
+    used: set[str] = {q.target_word, *sibling_words}
+
+    other_words = [
+        oq.target_word
+        for other_topic in all_topics
+        if other_topic.topic_id != topic.topic_id
+        for oq in other_topic.questions
+        if oq.target_word not in used
+    ]
+    # Deduplicate while keeping randomness
+    unique_others = list(dict.fromkeys(other_words))
+    rng.shuffle(unique_others)
+    need_unrelated = array_size - 1 - len(sibling_words)
+
+    tagged: list[tuple[str, str]] = [
+        (q.target_word, "target"),
+        *((w, "partial") for w in sibling_words),
+        *((w, "unrelated") for w in unique_others[:need_unrelated]),
+    ]
+    if len(tagged) != array_size:
+        raise ValueError(f"Expected {array_size} choices for Level 3E {topic.topic_id}/{q.cue_id}")
+    rng.shuffle(tagged)
+
+    choices = tuple(w for w, _ in tagged)
+    target_index = next(i for i, (_, tag) in enumerate(tagged) if tag == "target")
+    partial_indices = tuple(i for i, (_, tag) in enumerate(tagged) if tag == "partial")
+    style = PresentationStyle.PASSAGE
+    formatted_body = format_lrffc_choices(choices, style=style, rng=rng)
+    prompt = _format_prompt(q.cue_text, formatted_body, style=style)
+
+    return LrffcEpisode(
+        rung=LrffcRung.LEVEL_3E,
+        item_id=topic.topic_id,
+        cue_id=q.cue_id,
+        cue_text=q.cue_text,
+        ffc_type=q.ffc_type,
+        wh_word=q.wh_word,
+        conflict_tags=q.conflict_tags,
+        choices=choices,
+        target_index=target_index,
+        target_word=q.target_word,
+        presentation=style,
+        prompt=prompt,
+        partial_match_indices=partial_indices,
+    )
+
+
+def _build_accumulated_episode(
+    *,
+    acc_item: AccumulatedLrffcItem,
+    cue_idx: int,
+    all_acc_items: tuple[AccumulatedLrffcItem, ...],
+    style: PresentationStyle,
+    rng: random.Random,
+    array_size: int = 10,
+) -> LrffcEpisode:
+    """Level 3F: one unique response from the 1,000-response accumulated LRFFC bank."""
+    cue_text, ffc_type, conflict_tags = acc_item.cues[cue_idx]
+    pool = [
+        other.word
+        for other in all_acc_items
+        if other.item_id != acc_item.item_id and other.tags.isdisjoint(conflict_tags)
+    ]
+    need = array_size - 1
+    if len(pool) < need:
+        raise ValueError(f"Not enough distractors for Level 3F {acc_item.item_id} cue {cue_idx}")
+    rng.shuffle(pool)
+
+    tagged: list[tuple[str, bool]] = [(acc_item.word, True), *((w, False) for w in pool[:need])]
+    rng.shuffle(tagged)
+    choices = tuple(w for w, _ in tagged)
+    target_index = next(i for i, (_, is_t) in enumerate(tagged) if is_t)
+    formatted_body = format_lrffc_choices(choices, style=style, rng=rng)
+    prompt = _format_prompt(cue_text, formatted_body, style=style)
+
+    lower_cue = cue_text.lower()
+    wh_word = next((w for w in ("what", "which", "who", "where") if lower_cue.startswith(w)), None)
+    # Each distinct (item, cue) counts as 1 of the 1,000 distinct LRFFC responses.
+    return LrffcEpisode(
+        rung=LrffcRung.LEVEL_3F,
+        item_id=f"{acc_item.item_id}__c{cue_idx}",
+        cue_id=f"c{cue_idx}",
+        cue_text=cue_text,
+        ffc_type=ffc_type,
+        wh_word=wh_word,
+        conflict_tags=conflict_tags,
+        choices=choices,
+        target_index=target_index,
+        target_word=acc_item.word,
         presentation=style,
         prompt=prompt,
     )
@@ -293,13 +619,21 @@ def _select_stratified(
 
 
 def assert_lrffc_disjoint(suite: LrffcSuite) -> None:
-    """Verify strict zero-leakage: brief teaching items never overlap any LRFFC evaluation rung."""
-    teach_ids = {item.item_id for item in suite.teach_items}
+    """Verify strict zero-leakage: brief teaching items/topics never overlap any LRFFC eval rung."""
+    teach_ids: set[str] = (
+        {item.item_id for item in suite.teach_items}
+        | {item.item_id for item in suite.teach_compound_items}
+        | {topic.topic_id for topic in suite.teach_topics}
+        | {item.item_id for item in suite.teach_accumulated_items}
+    )
     teach_ep_ids = {ep.item_id for ep in suite.teach_episodes}
 
     for rung, episodes in suite.eval_rungs.items():
         eval_ids = {ep.item_id for ep in episodes}
-        overlap = teach_ids & eval_ids
+        # For Level 3F, item_id has format "{base_item_id}__c{idx}"
+        eval_base_ids = {ep.item_id.split("__c", maxsplit=1)[0] for ep in episodes}
+
+        overlap = (teach_ids & eval_ids) | (teach_ids & eval_base_ids)
         if overlap:
             raise AssertionError(f"Brief teaching items leaked into LRFFC {rung.value} eval: {sorted(overlap)}")
         ep_overlap = teach_ep_ids & eval_ids
@@ -313,17 +647,17 @@ def build_lrffc_suite(
     brief_teach_count: int = 10,
     format_mode: LrffcFormatMode = LrffcFormatMode.PROGRESSIVE_WITH_BOOK,
     items: tuple[LrffcItem, ...] = LRFFC_ITEMS,
+    trials_per_3f_cue: int = 1,
 ) -> LrffcSuite:
-    """Build deterministic LRFFC corpus, brief teaching split, and all 4 VB-MAPP Level 2 eval rungs."""
-    if trials_per_item < 1:
-        raise ValueError("trials_per_item must be >= 1")
+    """Build deterministic LRFFC corpus, brief teaching split, and all 9 VB-MAPP eval rungs (2A-3F)."""
+    if trials_per_item < 1 or trials_per_3f_cue < 1:
+        raise ValueError("trials_per_item and trials_per_3f_cue must be >= 1")
     if brief_teach_count < 1 or len(items) - brief_teach_count < 25:
         raise ValueError("Need at least 25 held-out items for LRFFC evaluation.")
 
     rng = random.Random(seed)
 
-    # Balanced round-robin split across domains so brief teaching covers all domains (including food & drink)
-    # while preserving ample held-out items for every rung.
+    # 1. Split base items (Level 2A-2D + 3A) round-robin across domains.
     by_domain: dict[str, list[LrffcItem]] = {}
     for item in items:
         by_domain.setdefault(item.domain, []).append(item)
@@ -346,7 +680,25 @@ def build_lrffc_suite(
     teach_items = tuple(teach_list)
     held_out_items = tuple(held_out_list)
 
-    # Brief teaching episodes covering consumable fill-ins, general fill-ins, WH-questions, and FFC statements.
+    # 2. Split Level 3B/3C compound items (5 teach + 25 held-out).
+    comp_pool = list(LRFFC_COMPOUND_ITEMS)
+    rng.shuffle(comp_pool)
+    teach_compound = tuple(comp_pool[:5])
+    held_compound = tuple(comp_pool[5:])
+
+    # 3. Split Level 3E topics (3 teach + 25 held-out).
+    topic_pool = list(LRFFC_TOPICS)
+    rng.shuffle(topic_pool)
+    teach_topics = tuple(topic_pool[:3])
+    held_topics = tuple(topic_pool[3:])
+
+    # 4. Split Level 3F accumulated items (10 teach + 102 held-out -> 1,020 unique cues >= 1,000).
+    acc_pool = list(LRFFC_ACCUMULATED_ITEMS)
+    rng.shuffle(acc_pool)
+    teach_acc = tuple(acc_pool[:10])
+    held_acc = tuple(acc_pool[10:])
+
+    # Brief teaching episodes across Level 2 & Level 3 formats.
     teach_episodes: list[LrffcEpisode] = []
     for idx, item in enumerate(teach_items):
         if item.consumable_cue is not None:
@@ -404,10 +756,53 @@ def build_lrffc_suite(
                     rng=rng,
                 )
             )
+        teach_episodes.append(
+            _build_l3a_episode(
+                item=item,
+                all_items=items,
+                style=_resolve_presentation(LrffcRung.LEVEL_3A, format_mode, idx),
+                rng=rng,
+            )
+        )
+
+    for comp_item in teach_compound:
+        teach_episodes.append(
+            _build_compound_episode(
+                rung=LrffcRung.LEVEL_3B,
+                item=comp_item,
+                all_compound_items=LRFFC_COMPOUND_ITEMS,
+                rng=rng,
+            )
+        )
+        teach_episodes.append(
+            _build_compound_episode(
+                rung=LrffcRung.LEVEL_3C,
+                item=comp_item,
+                all_compound_items=LRFFC_COMPOUND_ITEMS,
+                rng=rng,
+            )
+        )
+
+    for topic in teach_topics:
+        for q_idx in range(4):
+            teach_episodes.append(
+                _build_topic_episode(topic=topic, q_idx=q_idx, all_topics=LRFFC_TOPICS, rng=rng)
+            )
+
+    for idx, acc in enumerate(teach_acc):
+        teach_episodes.append(
+            _build_accumulated_episode(
+                acc_item=acc,
+                cue_idx=idx % len(acc.cues),
+                all_acc_items=LRFFC_ACCUMULATED_ITEMS,
+                style=_resolve_presentation(LrffcRung.LEVEL_3F, format_mode, idx),
+                rng=rng,
+            )
+        )
 
     eval_rungs: dict[LrffcRung, tuple[LrffcEpisode, ...]] = {}
 
-    # Level 2A: 5 different held-out food or drink items (guaranteed mix of both food & drink).
+    # Level 2A: 5 held-out food/drink items.
     l2a_spec = _SPEC_BY_RUNG[LrffcRung.LEVEL_2A]
     held_consumables = [item for item in held_out_items if item.consumable_cue is not None]
     if len(held_consumables) < l2a_spec.target_items:
@@ -443,7 +838,7 @@ def build_lrffc_suite(
             trial_counter += 1
     eval_rungs[LrffcRung.LEVEL_2A] = tuple(l2a_eps)
 
-    # Level 2B: 25 different LRFFC fill-in statements across Function, Feature, and Class.
+    # Level 2B: 25 LRFFC fill-ins.
     l2b_spec = _SPEC_BY_RUNG[LrffcRung.LEVEL_2B]
     l2b_selected = _select_stratified(
         list(held_out_items),
@@ -472,7 +867,7 @@ def build_lrffc_suite(
             trial_counter += 1
     eval_rungs[LrffcRung.LEVEL_2B] = tuple(l2b_eps)
 
-    # Level 2C: 25 different verb-noun WH questions (what, which, who), array of 10 or book passage.
+    # Level 2C: 25 WH-questions (array of 10 or book passage).
     l2c_spec = _SPEC_BY_RUNG[LrffcRung.LEVEL_2C]
     l2c_selected = _select_stratified(
         list(held_out_items),
@@ -501,7 +896,7 @@ def build_lrffc_suite(
             trial_counter += 1
     eval_rungs[LrffcRung.LEVEL_2C] = tuple(l2c_eps)
 
-    # Level 2D: 25 items x 3 independent statements (Class, Function, Feature), shuffled independently.
+    # Level 2D: 25 items x 3 independent FFC statements.
     l2d_spec = _SPEC_BY_RUNG[LrffcRung.LEVEL_2D]
     l2d_selected = _select_stratified(
         list(held_out_items),
@@ -533,16 +928,99 @@ def build_lrffc_suite(
                     )
                 )
                 trial_counter += 1
-    # Shuffle Level 2D trials so the 3 statements for each item are presented independently.
     rng.shuffle(l2d_eps)
     eval_rungs[LrffcRung.LEVEL_2D] = tuple(l2d_eps)
 
+    # Level 3A: 25 WH-questions in an array of 10 with 3 similar stimuli.
+    l3a_spec = _SPEC_BY_RUNG[LrffcRung.LEVEL_3A]
+    l3a_selected = _select_stratified(
+        list(held_out_items),
+        target_count=l3a_spec.target_items,
+        key_fn=lambda it: it.domain,
+        min_per_group=2,
+        rng=rng,
+    )
+    l3a_eps: list[LrffcEpisode] = []
+    trial_counter = 0
+    for item in l3a_selected:
+        for _ in range(trials_per_item):
+            style = _resolve_presentation(LrffcRung.LEVEL_3A, format_mode, trial_counter)
+            l3a_eps.append(_build_l3a_episode(item=item, all_items=items, style=style, rng=rng))
+            trial_counter += 1
+    eval_rungs[LrffcRung.LEVEL_3A] = tuple(l3a_eps)
+
+    # Level 3B: 25 2-component LRFFC tasks from book passage with partial-match lures.
+    l3b_eps: list[LrffcEpisode] = []
+    for comp_item in held_compound[:25]:
+        for _ in range(trials_per_item):
+            l3b_eps.append(
+                _build_compound_episode(
+                    rung=LrffcRung.LEVEL_3B,
+                    item=comp_item,
+                    all_compound_items=LRFFC_COMPOUND_ITEMS,
+                    rng=rng,
+                )
+            )
+    eval_rungs[LrffcRung.LEVEL_3B] = tuple(l3b_eps)
+
+    # Level 3C: 25 3-component WH-questions from book passage with partial-match lures.
+    l3c_eps: list[LrffcEpisode] = []
+    for comp_item in held_compound[:25]:
+        for _ in range(trials_per_item):
+            l3c_eps.append(
+                _build_compound_episode(
+                    rung=LrffcRung.LEVEL_3C,
+                    item=comp_item,
+                    all_compound_items=LRFFC_COMPOUND_ITEMS,
+                    rng=rng,
+                )
+            )
+    eval_rungs[LrffcRung.LEVEL_3C] = tuple(l3c_eps)
+
+    # Level 3E: 25 held-out topics x 4 rotating LRFFC questions from book passage.
+    l3e_eps: list[LrffcEpisode] = []
+    for topic in held_topics[:25]:
+        for _ in range(trials_per_item):
+            q_order = [0, 1, 2, 3]
+            rng.shuffle(q_order)
+            for q_idx in q_order:
+                l3e_eps.append(
+                    _build_topic_episode(topic=topic, q_idx=q_idx, all_topics=LRFFC_TOPICS, rng=rng)
+                )
+    eval_rungs[LrffcRung.LEVEL_3E] = tuple(l3e_eps)
+
+    # Level 3F: 1,000 strictly distinct held-out LRFFC responses.
+    acc_pairs: list[tuple[AccumulatedLrffcItem, int]] = [
+        (acc, c_idx) for acc in held_acc for c_idx in range(len(acc.cues))
+    ]
+    if len(acc_pairs) < 1000:
+        raise ValueError(f"Level 3F requires >= 1000 distinct held-out cues, found {len(acc_pairs)}")
+    rng.shuffle(acc_pairs)
+    l3f_eps: list[LrffcEpisode] = []
+    for idx, (acc, c_idx) in enumerate(acc_pairs[:1000]):
+        for _ in range(trials_per_3f_cue):
+            style = _resolve_presentation(LrffcRung.LEVEL_3F, format_mode, idx)
+            l3f_eps.append(
+                _build_accumulated_episode(
+                    acc_item=acc,
+                    cue_idx=c_idx,
+                    all_acc_items=LRFFC_ACCUMULATED_ITEMS,
+                    style=style,
+                    rng=rng,
+                )
+            )
+    eval_rungs[LrffcRung.LEVEL_3F] = tuple(l3f_eps)
+
+    full_corpus = build_lrffc_word_prediction_corpus(items) + build_lrffc_level3_corpus()
     suite = LrffcSuite(
         seed=seed,
         trials_per_item=trials_per_item,
         format_mode=format_mode,
-        word_prediction_corpus=build_lrffc_word_prediction_corpus(items),
+        word_prediction_corpus=full_corpus,
         teach_items=teach_items,
+        teach_compound_items=teach_compound,
+        teach_topics=teach_topics,
+        teach_accumulated_items=teach_acc,
         teach_episodes=tuple(teach_episodes),
         eval_rungs=eval_rungs,
     )
@@ -555,6 +1033,7 @@ def build_all_lrffc_suites(
     trials_per_item: int = 5,
     brief_teach_count: int = 10,
     items: tuple[LrffcItem, ...] = LRFFC_ITEMS,
+    trials_per_3f_cue: int = 1,
 ) -> dict[LrffcFormatMode, LrffcSuite]:
     """Build all three LRFFC format-mode suites (clean-only, progressive arrays, progressive + book)."""
     return {
@@ -564,6 +1043,7 @@ def build_all_lrffc_suites(
             brief_teach_count=brief_teach_count,
             format_mode=mode,
             items=items,
+            trials_per_3f_cue=trials_per_3f_cue,
         )
         for mode in LrffcFormatMode
     }

@@ -23,6 +23,16 @@ from entailment_lab.lrffc.items import (
     LrffcItem,
     build_lrffc_word_prediction_corpus,
 )
+from entailment_lab.lrffc.level3 import (
+    LRFFC_ACCUMULATED_ITEMS,
+    LRFFC_COMPOUND_ITEMS,
+    LRFFC_TOPICS,
+    AccumulatedLrffcItem,
+    CompoundLrffcItem,
+    LrffcTopic,
+    TopicQuestion,
+    build_lrffc_level3_corpus,
+)
 from entailment_lab.lrffc.scorer import (
     ClassOnlyAgent,
     FoodDrinkOnlyAgent,
@@ -31,16 +41,22 @@ from entailment_lab.lrffc.scorer import (
     LrffcRandomAgent,
     LrffcReport,
     LrffcRungReport,
+    PartialLureTrapAgent,
     evaluate_lrffc,
     format_lrffc_report,
 )
 
 __all__ = [
+    "AccumulatedLrffcItem",
     "ClassOnlyAgent",
+    "CompoundLrffcItem",
     "FfcType",
     "FoodDrinkOnlyAgent",
+    "LRFFC_ACCUMULATED_ITEMS",
+    "LRFFC_COMPOUND_ITEMS",
     "LRFFC_ITEMS",
     "LRFFC_RUNG_SPECS",
+    "LRFFC_TOPICS",
     "LrffcAgent",
     "LrffcCue",
     "LrffcEpisode",
@@ -53,9 +69,13 @@ __all__ = [
     "LrffcRungReport",
     "LrffcRungSpec",
     "LrffcSuite",
+    "LrffcTopic",
+    "PartialLureTrapAgent",
     "PresentationStyle",
+    "TopicQuestion",
     "assert_lrffc_disjoint",
     "build_all_lrffc_suites",
+    "build_lrffc_level3_corpus",
     "build_lrffc_suite",
     "build_lrffc_word_prediction_corpus",
     "evaluate_lrffc",

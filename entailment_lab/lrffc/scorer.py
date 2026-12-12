@@ -1,4 +1,4 @@
-"""Model-agnostic VB-MAPP LRFFC mastery scorer and reference test agents."""
+"""Model-agnostic VB-MAPP LRFFC (Levels 2A-3F) mastery scorer and reference test agents."""
 
 from __future__ import annotations
 
@@ -38,11 +38,13 @@ class LrffcRungReport:
     item_mastery_rate: float
     accuracy_by_ffc: dict[FfcType, float]
     accuracy_by_presentation: dict[PresentationStyle, float]
+    similar_error_rate: float | None = None
+    partial_match_error_rate: float | None = None
 
 
 @dataclass(frozen=True)
 class LrffcReport:
-    """Complete 4-rung VB-MAPP LRFFC (Levels 2A-2D) evaluation report."""
+    """Complete 9-rung VB-MAPP LRFFC (Levels 2A-2D & 3A-3F) evaluation report."""
 
     agent_name: str
     format_mode: LrffcFormatMode
@@ -60,7 +62,7 @@ def evaluate_lrffc(
     agent_name: str = "unnamed_agent",
     mastery_threshold: float = 0.80,
 ) -> LrffcReport:
-    """Evaluate any model-agnostic `LrffcAgent` across all 4 VB-MAPP LRFFC rungs."""
+    """Evaluate any model-agnostic `LrffcAgent` across all 9 VB-MAPP LRFFC rungs."""
     if not (0.0 < mastery_threshold <= 1.0):
         raise ValueError("mastery_threshold must be in (0.0, 1.0]")
 
@@ -75,6 +77,11 @@ def evaluate_lrffc(
         ffc_hits: dict[FfcType, list[int]] = {}
         pres_hits: dict[PresentationStyle, list[int]] = {}
         rung_correct = 0
+        rung_errors = 0
+        similar_errors = 0
+        has_similar = False
+        partial_errors = 0
+        has_partial = False
 
         for ep in episodes:
             pred = int(agent.select_choice(ep))
@@ -90,9 +97,19 @@ def evaluate_lrffc(
             total_correct += correct
             total_trials += 1
 
+            if ep.similar_indices:
+                has_similar = True
+            if ep.partial_match_indices:
+                has_partial = True
+
+            if not correct:
+                rung_errors += 1
+                if pred in ep.similar_indices:
+                    similar_errors += 1
+                if pred in ep.partial_match_indices:
+                    partial_errors += 1
+
         evaluated_items = len(per_item_cues)
-        # Mastery rule: every required independent cue for an item (1 for 2A-2C; 3 for 2D)
-        # must independently meet `mastery_threshold`.
         mastered_items = sum(
             1
             for cue_map in per_item_cues.values()
@@ -107,6 +124,12 @@ def evaluate_lrffc(
         item_rate = mastered_items / evaluated_items if evaluated_items else 0.0
         accuracy_by_ffc = {ffc: sum(hits) / len(hits) for ffc, hits in ffc_hits.items()}
         accuracy_by_presentation = {style: sum(hits) / len(hits) for style, hits in pres_hits.items()}
+        sim_err_rate = (similar_errors / rung_errors) if (has_similar and rung_errors > 0) else (
+            0.0 if has_similar else None
+        )
+        part_err_rate = (partial_errors / rung_errors) if (has_partial and rung_errors > 0) else (
+            0.0 if has_partial else None
+        )
 
         rung_reports.append(
             LrffcRungReport(
@@ -120,6 +143,8 @@ def evaluate_lrffc(
                 item_mastery_rate=item_rate,
                 accuracy_by_ffc=accuracy_by_ffc,
                 accuracy_by_presentation=accuracy_by_presentation,
+                similar_error_rate=sim_err_rate,
+                partial_match_error_rate=part_err_rate,
             )
         )
 
@@ -147,16 +172,15 @@ def format_lrffc_report(report: LrffcReport) -> str:
         f"LRFFC Report — {report.agent_name} [{report.format_mode.value}] "
         f"(Passed {report.passed_rungs}/{report.total_rungs} rungs | Overall Trial Acc: "
         f"{report.overall_trial_accuracy * 100:.1f}%)",
-        f"{'Rung':<10} {'Mastered':>10} {'Status':>8} {'TrialAcc':>9} {'FuncAcc':>9} {'FeatAcc':>9} {'ClsAcc':>9}",
+        f"{'Rung':<10} {'Mastered':>11} {'Status':>8} {'TrialAcc':>9} {'SimErr':>9} {'PartErr':>9}",
     ]
     for r in report.rungs:
         status = "PASS" if r.passed else "FAIL"
-        func_str = _fmt_opt_pct(r.accuracy_by_ffc.get(FfcType.FUNCTION))
-        feat_str = _fmt_opt_pct(r.accuracy_by_ffc.get(FfcType.FEATURE))
-        cls_str = _fmt_opt_pct(r.accuracy_by_ffc.get(FfcType.CLASS))
+        sim_str = _fmt_opt_pct(r.similar_error_rate)
+        part_str = _fmt_opt_pct(r.partial_match_error_rate)
         lines.append(
-            f"{r.rung.value:<10} {r.mastered_items:>4}/{r.target_items:<5} {status:>8} "
-            f"{r.trial_accuracy * 100:8.1f}% {func_str:>9} {feat_str:>9} {cls_str:>9}"
+            f"{r.rung.value:<10} {r.mastered_items:>4}/{r.target_items:<6} {status:>8} "
+            f"{r.trial_accuracy * 100:8.1f}% {sim_str:>9} {part_str:>9}"
         )
     return "\n".join(lines)
 
@@ -191,7 +215,7 @@ class FoodDrinkOnlyAgent:
 
 
 class ClassOnlyAgent:
-    """Diagnostic agent that knows Class cues only, exposing failure on Level 2D multi-statement mastery."""
+    """Diagnostic agent that knows Class cues only, exposing failure on Level 2D/3E multi-cue mastery."""
 
     def __init__(self, seed: int = 0) -> None:
         self._rng = random.Random(seed)
@@ -200,3 +224,14 @@ class ClassOnlyAgent:
         if episode.ffc_type == FfcType.CLASS:
             return episode.target_index
         return self._rng.randrange(len(episode.choices))
+
+
+class PartialLureTrapAgent:
+    """Diagnostic agent that falls for similar lures (3A) and partial-match/sibling lures (3B/3C/3E)."""
+
+    def select_choice(self, episode: LrffcEpisode) -> int:
+        if episode.similar_indices:
+            return episode.similar_indices[0]
+        if episode.partial_match_indices:
+            return episode.partial_match_indices[0]
+        return episode.target_index
