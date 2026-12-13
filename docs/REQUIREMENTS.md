@@ -60,7 +60,7 @@ Plain-text (words only, no pictures) adaptation of VB-MAPP LRFFC Levels **2A–2
 | **Level 3F** | 1,000 | 1,000 distinct accumulated held-out LRFFC responses | 10 | 1 |
 
 ### Specific Rules
-- **Unambiguity invariant:** Distractors are strictly filtered via semantic `conflict_tags` so every trial has exactly one valid answer.
+- **Unambiguity invariant:** Distractors are strictly filtered via semantic `conflict_tags` across 8 mutually exclusive domains (`food`, `drink`, `animals`, `people`, `vehicles`, `tools`, `clothing`, `furniture`) so every trial has exactly one valid answer in real English. Level 3B uses direct 2-component selection cues (`"Find a brown animal."`, `"Find clothing with buttons."`) inside neutral book passages.
 - **Three Level 2 formatting modes (`LrffcFormatMode`):** `clean_only`, `progressive_array`, and `progressive_with_book` (default). Levels 3B, 3C, and 3E always use neutral plain-text "book" passages.
 - **Multi-cue mastery:** Level 2D requires independent mastery of all 3 FFC statements per item; Level 3E requires independent mastery of all 4 rotating questions per topic.
 - **Strict train/eval separation:** Verified across all 9 rungs via `assert_lrffc_disjoint`.

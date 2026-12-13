@@ -61,6 +61,14 @@ def test_intraverbal_banks_integrity_non_personal_and_lengths() -> None:
     for ev in LEVEL_3C_EVENTS:
         assert len(ev.reference_description.split()) >= 8, f"Reference description <8 words: {ev.event_id}"
 
+    # Level 3A category questions accept genuine everyday English synonyms.
+    by_id = {qa.item_id: qa for qa in LEVEL_3A_ACCUMULATED}
+    assert "fruit" in by_id["iv3a_cls_apple"].acceptable_answers
+    assert "furniture" in by_id["iv3a_cls_chair"].acceptable_answers
+    assert {"person", "profession", "job"} <= set(by_id["iv3a_cls_doctor"].acceptable_answers)
+    assert "beverage" in by_id["iv3a_cls_water"].acceptable_answers
+    assert "footwear" in by_id["iv3a_cls_boots"].acceptable_answers
+
 
 def test_intraverbal_eight_rungs_structure_and_counts() -> None:
     suite = build_intraverbal_suite(seed=42)

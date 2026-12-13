@@ -38,7 +38,7 @@ def test_lrffc_item_bank_integrity_and_corpus_coverage() -> None:
 
     assert len(item_ids) == 64
     assert len(words) == 64
-    assert domains == {"food", "drink", "animals", "people", "vehicles", "tools", "clothing", "household"}
+    assert domains == {"food", "drink", "animals", "people", "vehicles", "tools", "clothing", "furniture"}
 
     foods = [it for it in LRFFC_ITEMS if it.domain == "food"]
     drinks = [it for it in LRFFC_ITEMS if it.domain == "drink"]
@@ -89,6 +89,7 @@ def test_lrffc_item_bank_integrity_and_corpus_coverage() -> None:
     assert len(LRFFC_COMPOUND_ITEMS) == 30
     assert len({c.word for c in LRFFC_COMPOUND_ITEMS}) == 30
     for comp in LRFFC_COMPOUND_ITEMS:
+        assert comp.comp2_cue.startswith("Find "), f"Expected direct selection cue on 3B: {comp.comp2_cue}"
         assert len(comp.comp2_required_tags) == 2
         assert len(comp.comp3_required_tags) == 3
         assert comp.comp2_required_tags <= comp.tags
