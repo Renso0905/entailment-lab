@@ -156,6 +156,7 @@ _DOMAIN_BROAD_TAGS: frozenset[str] = frozenset(
         "tool",
         "clothing",
         "wearable",
+        "furniture",
         "household",
     }
 )

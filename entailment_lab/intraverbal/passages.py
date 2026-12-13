@@ -404,8 +404,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "Heavy rain started falling so the family packed the picnic basket and hurried "
-            "under the pavilion."
+            "Heavy rain started falling so the family packed the picnic basket and hurried under the pavilion."
         ),
     ),
     EventDescriptionItem(
@@ -423,8 +422,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         required_concept_groups=(("cat", "kitten"), ("jumped", "table"), ("vase", "knocked"), ("water", "spilled")),
         min_concept_groups=3,
         reference_description=(
-            "A curious cat jumped onto the table and knocked over the glass vase spilling water "
-            "everywhere."
+            "A curious cat jumped onto the table and knocked over the glass vase spilling water everywhere."
         ),
     ),
     EventDescriptionItem(
@@ -455,8 +453,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "A strong breeze lifted the blue kite high until the string tangled and the kids "
-            "pulled it free."
+            "A strong breeze lifted the blue kite high until the string tangled and the kids pulled it free."
         ),
     ),
     EventDescriptionItem(
@@ -482,8 +479,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         required_concept_groups=(("bird",), ("twigs", "nest"), ("eggs", "laid"), ("branch", "tree", "guarded")),
         min_concept_groups=3,
         reference_description=(
-            "The mother bird gathered dry twigs to build a nest and laid three blue eggs on the "
-            "branch."
+            "The mother bird gathered dry twigs to build a nest and laid three blue eggs on the branch."
         ),
     ),
     EventDescriptionItem(
@@ -498,8 +494,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "Smoke rose from the barn so the firefighters arrived quickly and sprayed water "
-            "until the flames went out."
+            "Smoke rose from the barn so the firefighters arrived quickly and sprayed water until the flames went out."
         ),
     ),
     EventDescriptionItem(
@@ -517,8 +512,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "Heavy snow covered the tracks until a giant snowplow cleared the rails and the "
-            "train arrived safely."
+            "Heavy snow covered the tracks until a giant snowplow cleared the rails and the train arrived safely."
         ),
     ),
     EventDescriptionItem(
@@ -533,15 +527,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "The gardener planted tiny seeds and watered them under warm sunlight until tall "
-            "yellow sunflowers bloomed."
+            "The gardener planted tiny seeds and watered them under warm sunlight until tall yellow sunflowers bloomed."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_boat_wave",
         event_notes=(
-            "tall ocean wave rocked boat | sailor gripped wooden wheel | steered into calm "
-            "harbor | dropped anchor"
+            "tall ocean wave rocked boat | sailor gripped wooden wheel | steered into calm harbor | dropped anchor"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -552,15 +544,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "A tall ocean wave rocked the boat so the sailor steered carefully into the calm "
-            "harbor and anchored."
+            "A tall ocean wave rocked the boat so the sailor steered carefully into the calm harbor and anchored."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_squirrel_hat",
         event_notes=(
-            "bench traveler dropped wool hat | bold squirrel grabbed hat | climbed tall oak "
-            "tree | dropped hat back"
+            "bench traveler dropped wool hat | bold squirrel grabbed hat | climbed tall oak tree | dropped hat back"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -571,15 +561,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "A bold squirrel grabbed a dropped wool hat, climbed up the oak tree, and tossed it "
-            "back down."
+            "A bold squirrel grabbed a dropped wool hat, climbed up the oak tree, and tossed it back down."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_power_out",
         event_notes=(
-            "bright lightning flashed | house lights turned off | family switched on "
-            "flashlights | played board games"
+            "bright lightning flashed | house lights turned off | family switched on flashlights | played board games"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -590,15 +578,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "Lightning flashed and the house lights went out so the family used flashlights and "
-            "played board games."
+            "Lightning flashed and the house lights went out so the family used flashlights and played board games."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_ducklings_road",
         event_notes=(
-            "mother duck led five ducklings | cars stopped at crosswalk | little birds waddled "
-            "across | reached pond"
+            "mother duck led five ducklings | cars stopped at crosswalk | little birds waddled across | reached pond"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -609,8 +595,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "Cars stopped at the crosswalk while the mother duck led five little ducklings "
-            "safely to the pond."
+            "Cars stopped at the crosswalk while the mother duck led five little ducklings safely to the pond."
         ),
     ),
     EventDescriptionItem(
@@ -620,15 +605,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         required_concept_groups=(("chef", "flipped"), ("pancake",), ("plate", "landed"), ("cheered", "diners")),
         min_concept_groups=3,
         reference_description=(
-            "The chef flipped a golden pancake high into the air and it landed cleanly while "
-            "diners cheered."
+            "The chef flipped a golden pancake high into the air and it landed cleanly while diners cheered."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_rocket_launch",
         event_notes=(
-            "countdown reached zero | fiery boosters roared | silver rocket lifted upward | "
-            "vanished above clouds"
+            "countdown reached zero | fiery boosters roared | silver rocket lifted upward | vanished above clouds"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -639,29 +622,25 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "When the countdown reached zero, the fiery boosters roared and the silver rocket "
-            "lifted above the clouds."
+            "When the countdown reached zero, the fiery boosters roared and the silver rocket lifted above the clouds."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_cow_gate",
         event_notes=(
-            "brown cow nudged loose gate | wandered into apple orchard | munched sweet apples | "
-            "farmer led cow back"
+            "brown cow nudged loose gate | wandered into apple orchard | munched sweet apples | farmer led cow back"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(("cow",), ("gate", "orchard"), ("apples", "munched", "ate"), ("farmer", "back")),
         min_concept_groups=3,
         reference_description=(
-            "A brown cow pushed open the loose gate to munch sweet apples until the farmer led "
-            "her back."
+            "A brown cow pushed open the loose gate to munch sweet apples until the farmer led her back."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_library_story",
         event_notes=(
-            "librarian opened giant storybook | read funny voices | children laughed loudly | "
-            "borrowed extra books"
+            "librarian opened giant storybook | read funny voices | children laughed loudly | borrowed extra books"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -672,8 +651,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "The librarian read a giant storybook in funny voices so the children laughed and "
-            "borrowed extra books."
+            "The librarian read a giant storybook in funny voices so the children laughed and borrowed extra books."
         ),
     ),
     EventDescriptionItem(
@@ -688,15 +666,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "The striker kicked the soccer ball past the goalie into the net and the whole "
-            "crowd cheered."
+            "The striker kicked the soccer ball past the goalie into the net and the whole crowd cheered."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_crab_castle",
         event_notes=(
-            "children built tall sandcastle | tiny crab crawled out | ocean tide rolled in | "
-            "washed castle away"
+            "children built tall sandcastle | tiny crab crawled out | ocean tide rolled in | washed castle away"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -707,15 +683,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "The children built a tall sandcastle where a tiny crab crawled before the ocean "
-            "tide washed it away."
+            "The children built a tall sandcastle where a tiny crab crawled before the ocean tide washed it away."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_butterfly_bloom",
         event_notes=(
-            "caterpillar spun green cocoon | rested quietly inside | emerged with orange wings "
-            "| fluttered over flowers"
+            "caterpillar spun green cocoon | rested quietly inside | emerged with orange wings | fluttered over flowers"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -726,29 +700,25 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "The caterpillar spun a green cocoon and later emerged with bright orange wings to "
-            "flutter over flowers."
+            "The caterpillar spun a green cocoon and later emerged with bright orange wings to flutter over flowers."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_camp_raccoon",
         event_notes=(
-            "campers left snacks outside | masked raccoon sneaked close | opened plastic cooler "
-            "| ran off with crackers"
+            "campers left snacks outside | masked raccoon sneaked close | opened plastic cooler | ran off with crackers"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(("campers", "snacks"), ("raccoon",), ("cooler", "opened"), ("crackers", "ran")),
         min_concept_groups=3,
         reference_description=(
-            "A masked raccoon sneaked into camp, opened the plastic cooler, and ran off with "
-            "the crackers."
+            "A masked raccoon sneaked into camp, opened the plastic cooler, and ran off with the crackers."
         ),
     ),
     EventDescriptionItem(
         event_id="ev_sled_hill",
         event_notes=(
-            "friends climbed snowy slope | jumped onto wooden sled | zoomed quickly downhill | "
-            "tumbled into soft drift"
+            "friends climbed snowy slope | jumped onto wooden sled | zoomed quickly downhill | tumbled into soft drift"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(
@@ -759,8 +729,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "Two friends hopped onto a wooden sled, zoomed fast down the snowy hill, and "
-            "tumbled into soft snow."
+            "Two friends hopped onto a wooden sled, zoomed fast down the snowy hill, and tumbled into soft snow."
         ),
     ),
     EventDescriptionItem(
@@ -785,15 +754,13 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
     EventDescriptionItem(
         event_id="ev_bee_picnic",
         event_notes=(
-            "yellow bee buzzed around lemonade | hiker set cup aside | bee landed on clover | "
-            "flew peacefully away"
+            "yellow bee buzzed around lemonade | hiker set cup aside | bee landed on clover | flew peacefully away"
         ),
         prompt_cue="Tell me what happened.",
         required_concept_groups=(("bee", "buzzed"), ("lemonade", "cup"), ("clover", "landed"), ("flew", "away")),
         min_concept_groups=3,
         reference_description=(
-            "A yellow bee buzzed near the lemonade cup before landing on clover and flying "
-            "peacefully away."
+            "A yellow bee buzzed near the lemonade cup before landing on clover and flying peacefully away."
         ),
     ),
     EventDescriptionItem(
@@ -808,8 +775,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "The artist mixed bright colors to paint a wide curved rainbow and hung the canvas "
-            "to dry."
+            "The artist mixed bright colors to paint a wide curved rainbow and hung the canvas to dry."
         ),
     ),
     EventDescriptionItem(
@@ -827,8 +793,7 @@ LEVEL_3C_EVENTS: tuple[EventDescriptionItem, ...] = (
         ),
         min_concept_groups=3,
         reference_description=(
-            "A bridge plank cracked so carpenters hammered fresh oak boards in place and hikers "
-            "crossed safely again."
+            "A bridge plank cracked so carpenters hammered fresh oak boards in place and hikers crossed safely again."
         ),
     ),
 )
@@ -840,54 +805,94 @@ LEVEL_3D_TOPICS: tuple[RotatingTopicItem, ...] = (
         topic_id="iv3d_school",
         topic_name="school",
         questions=(
-            ("who", "who", "Who teaches lessons to students at school?", ("teacher",)),
-            ("where", "where", "Where do students borrow quiet books at school?", ("library",)),
-            ("what", "what", "What bag holds notebooks and pencils for school?", ("backpack", "bag")),
-            ("when", "when", "When does the morning school bell ring?", ("morning",)),
+            ("who", "who", "Who teaches lessons to students at school?", ("teacher", "teachers", "instructor")),
+            ("where", "where", "Where do students borrow quiet books at school?", ("library", "media center")),
+            (
+                "what",
+                "what",
+                "What bag holds notebooks and pencils for school?",
+                ("backpack", "bag", "bookbag", "satchel"),
+            ),
+            (
+                "when",
+                "when",
+                "When does the morning school bell ring?",
+                ("morning", "start of school", "start of class", "eight", "nine"),
+            ),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_bakery",
         topic_name="bakery",
         questions=(
-            ("who", "who", "Who kneads dough and frosts cakes at a bakery?", ("baker",)),
-            ("what", "what", "What hot appliance bakes bread inside a bakery?", ("oven",)),
-            ("where", "where", "Where do warm loaves cool in a bakery?", ("rack", "shelf", "counter")),
-            ("which", "which", "Which white powder is mixed into bakery dough?", ("flour",)),
+            ("who", "who", "Who kneads dough and frosts cakes at a bakery?", ("baker", "bakers", "pastry chef")),
+            ("what", "what", "What hot appliance bakes bread inside a bakery?", ("oven", "ovens")),
+            (
+                "where",
+                "where",
+                "Where do warm loaves cool in a bakery?",
+                ("rack", "racks", "shelf", "shelves", "counter", "tray", "table"),
+            ),
+            ("which", "which", "Which white powder is mixed into bakery dough?", ("flour", "sugar")),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_hospital",
         topic_name="hospital",
         questions=(
-            ("who", "who", "Who examines sick patients at a hospital?", ("doctor", "nurse")),
-            ("what", "what", "What emergency vehicle carries patients to a hospital?", ("ambulance",)),
-            ("where", "where", "Where do recovering patients rest inside a hospital?", ("ward", "room", "bed")),
-            ("which", "which", "Which strip covers a scraped knee at a hospital?", ("bandage",)),
+            (
+                "who",
+                "who",
+                "Who examines sick patients at a hospital?",
+                ("doctor", "doctors", "physician", "nurse", "nurses"),
+            ),
+            ("what", "what", "What emergency vehicle carries patients to a hospital?", ("ambulance", "ambulances")),
+            (
+                "where",
+                "where",
+                "Where do recovering patients rest inside a hospital?",
+                ("ward", "room", "bed", "beds", "icu"),
+            ),
+            (
+                "which",
+                "which",
+                "Which strip covers a scraped knee at a hospital?",
+                ("bandage", "band-aid", "bandaid", "gauze", "plaster"),
+            ),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_fire_station",
         topic_name="fire station",
         questions=(
-            ("who", "who", "Who responds to alarms from a fire station?", ("firefighter",)),
-            ("what", "what", "What long tube sprays water from a firetruck?", ("hose",)),
+            (
+                "who",
+                "who",
+                "Who responds to alarms from a fire station?",
+                ("firefighter", "firefighters", "fireman", "crew"),
+            ),
+            ("what", "what", "What long tube sprays water from a firetruck?", ("hose", "fire hose")),
             (
                 "where",
                 "where",
                 "Where do big red firetrucks park between calls?",
-                ("fire station", "station", "garage"),
+                ("fire station", "station", "garage", "firehouse", "bay"),
             ),
-            ("which", "which", "Which tool helps firefighters climb to tall windows?", ("ladder",)),
+            ("which", "which", "Which tool helps firefighters climb to tall windows?", ("ladder", "ladders")),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_farm",
         topic_name="farm",
         questions=(
-            ("who", "who", "Who harvests crops and feeds animals on a farm?", ("farmer",)),
-            ("where", "where", "Where do cows and horses shelter on a farm?", ("barn", "stable")),
-            ("what", "what", "What large green vehicle pulls plows on a farm?", ("tractor",)),
+            ("who", "who", "Who harvests crops and feeds animals on a farm?", ("farmer", "farmers", "rancher")),
+            (
+                "where",
+                "where",
+                "Where do cows and horses shelter on a farm?",
+                ("barn", "barns", "stable", "stables", "shed"),
+            ),
+            ("what", "what", "What large green vehicle pulls plows on a farm?", ("tractor", "tractors")),
             ("which", "which", "Which white drink comes from dairy cows on a farm?", ("milk",)),
         ),
     ),
@@ -895,59 +900,94 @@ LEVEL_3D_TOPICS: tuple[RotatingTopicItem, ...] = (
         topic_id="iv3d_airport",
         topic_name="airport",
         questions=(
-            ("who", "who", "Who flies commercial jets from an airport?", ("pilot",)),
-            ("where", "where", "Where do planes take off and land at an airport?", ("runway",)),
-            ("what", "what", "What wheeled bag do travelers pack for an airport trip?", ("suitcase", "luggage")),
-            ("which", "which", "Which paper pass lets travelers board a flight?", ("ticket", "boarding pass")),
+            ("who", "who", "Who flies commercial jets from an airport?", ("pilot", "pilots", "captain")),
+            ("where", "where", "Where do planes take off and land at an airport?", ("runway", "runways", "tarmac")),
+            (
+                "what",
+                "what",
+                "What wheeled bag do travelers pack for an airport trip?",
+                ("suitcase", "luggage", "carry-on", "bag"),
+            ),
+            ("which", "which", "Which paper pass lets travelers board a flight?", ("ticket", "boarding pass", "pass")),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_garden",
         topic_name="garden",
         questions=(
-            ("who", "who", "Who plants flowers and pulls weeds in a garden?", ("gardener",)),
+            ("who", "who", "Who plants flowers and pulls weeds in a garden?", ("gardener", "gardeners", "farmer")),
             ("what", "what", "What handheld tool digs holes in garden soil?", ("shovel", "spade", "trowel")),
-            ("where", "where", "Where do vegetable roots grow in a garden?", ("soil", "dirt", "ground")),
-            ("which", "which", "Which tiny kernel sprouts into a garden plant?", ("seed",)),
+            (
+                "where",
+                "where",
+                "Where do vegetable roots grow in a garden?",
+                ("soil", "dirt", "ground", "earth", "underground"),
+            ),
+            ("which", "which", "Which tiny kernel sprouts into a garden plant?", ("seed", "seeds")),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_kitchen",
         topic_name="kitchen",
         questions=(
-            ("who", "who", "Who cooks meals in a restaurant kitchen?", ("chef", "cook")),
+            ("who", "who", "Who cooks meals in a restaurant kitchen?", ("chef", "chefs", "cook", "cooks")),
             ("what", "what", "What appliance keeps milk cold in a kitchen?", ("fridge", "refrigerator")),
             ("where", "where", "Where do dirty plates get washed in a kitchen?", ("sink", "dishwasher")),
-            ("which", "which", "Which deep metal vessel boils pasta in a kitchen?", ("pot",)),
+            (
+                "which",
+                "which",
+                "Which deep metal vessel boils pasta in a kitchen?",
+                ("pot", "saucepan", "stockpot", "kettle"),
+            ),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_ocean",
         topic_name="ocean",
         questions=(
-            ("who", "who", "Who steers large ships across the ocean?", ("sailor", "captain")),
-            ("where", "where", "Where do ocean waves crash onto sand?", ("shore", "beach", "coast")),
-            ("what", "what", "What giant blue mammal swims in the ocean?", ("whale",)),
-            ("which", "which", "Which underwater vehicle dives deep in the ocean?", ("submarine",)),
+            ("who", "who", "Who steers large ships across the ocean?", ("sailor", "captain", "helmsman", "navigator")),
+            ("where", "where", "Where do ocean waves crash onto sand?", ("shore", "beach", "coast", "shoreline")),
+            ("what", "what", "What giant blue mammal swims in the ocean?", ("whale", "blue whale")),
+            (
+                "which",
+                "which",
+                "Which underwater vehicle dives deep in the ocean?",
+                ("submarine", "sub", "submersible"),
+            ),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_camping",
         topic_name="camping",
         questions=(
-            ("where", "where", "Where do campers sleep overnight in the woods?", ("tent",)),
-            ("what", "what", "What handheld beam lights a dark camping path?", ("flashlight",)),
+            (
+                "where",
+                "where",
+                "Where do campers sleep overnight in the woods?",
+                ("tent", "tents", "cabin", "sleeping bag"),
+            ),
+            ("what", "what", "What handheld beam lights a dark camping path?", ("flashlight", "torch", "lantern")),
             ("which", "which", "Which magnetic dial points north while hiking?", ("compass",)),
-            ("when", "when", "When do campers light a glowing campfire?", ("night", "evening")),
+            (
+                "when",
+                "when",
+                "When do campers light a glowing campfire?",
+                ("night", "evening", "dusk", "dark", "sunset"),
+            ),
         ),
     ),
     RotatingTopicItem(
         topic_id="iv3d_winter",
         topic_name="winter",
         questions=(
-            ("what", "what", "What cold white flakes fall during winter storms?", ("snow",)),
-            ("where", "where", "Where do sleds glide fast in winter?", ("hill", "slope", "snow")),
-            ("which", "which", "Which hot chocolate drink warms people in winter?", ("cocoa", "hot chocolate")),
+            ("what", "what", "What cold white flakes fall during winter storms?", ("snow", "snowflakes")),
+            ("where", "where", "Where do sleds glide fast in winter?", ("hill", "hills", "slope", "slopes", "snow")),
+            (
+                "which",
+                "which",
+                "Which hot chocolate drink warms people in winter?",
+                ("cocoa", "hot chocolate", "hot cocoa"),
+            ),
             ("when", "when", "When do trees stay bare and ponds freeze?", ("winter",)),
         ),
     ),
@@ -955,10 +995,20 @@ LEVEL_3D_TOPICS: tuple[RotatingTopicItem, ...] = (
         topic_id="iv3d_library",
         topic_name="library",
         questions=(
-            ("who", "who", "Who catalogs books and helps readers at a library?", ("librarian",)),
-            ("what", "what", "What do people borrow from a public library?", ("books", "book")),
-            ("where", "where", "Where are sorted books stored inside a library?", ("shelves", "shelf", "bookcase")),
-            ("why", "why", "Why do visitors whisper softly inside a library?", ("quiet", "reading", "study")),
+            ("who", "who", "Who catalogs books and helps readers at a library?", ("librarian", "librarians")),
+            ("what", "what", "What do people borrow from a public library?", ("books", "book", "media", "magazines")),
+            (
+                "where",
+                "where",
+                "Where are sorted books stored inside a library?",
+                ("shelves", "shelf", "bookcase", "stacks"),
+            ),
+            (
+                "why",
+                "why",
+                "Why do visitors whisper softly inside a library?",
+                ("quiet", "reading", "study", "disturb", "concentrate"),
+            ),
         ),
     ),
 )
