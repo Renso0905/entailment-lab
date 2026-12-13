@@ -13,6 +13,7 @@ from entailment_lab.entailment.benchmark import (
     EntailmentSuite,
 )
 from entailment_lab.entailment.relations import RelationalFrame
+from entailment_lab.mastery import RUNG_MASTERY_THRESHOLD, passes_rung
 
 
 class EntailmentAgent(Protocol):
@@ -50,6 +51,7 @@ class EntailmentReport:
     highest_rung_passed: EntailmentRung | None
     overall_trial_accuracy: float
     rungs: tuple[EntailmentRungReport, ...]
+    rung_mastery_threshold: float = RUNG_MASTERY_THRESHOLD
 
 
 def evaluate_entailment(
@@ -100,7 +102,7 @@ def evaluate_entailment(
 
         evaluated = len(per_item_hits)
         mastered = sum(1 for hits in per_item_hits.values() if (sum(hits) / len(hits)) >= mastery_threshold)
-        passed = evaluated > 0 and mastered >= evaluated
+        passed = passes_rung(mastered, evaluated)
         if passed:
             highest_passed = spec.rung
 

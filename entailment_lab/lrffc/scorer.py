@@ -15,6 +15,7 @@ from entailment_lab.lrffc.benchmark import (
     PresentationStyle,
 )
 from entailment_lab.lrffc.items import FfcType
+from entailment_lab.mastery import RUNG_MASTERY_THRESHOLD, passes_rung
 
 
 class LrffcAgent(Protocol):
@@ -54,6 +55,7 @@ class LrffcReport:
     highest_rung_passed: LrffcRung | None
     overall_trial_accuracy: float
     rungs: tuple[LrffcRungReport, ...]
+    rung_mastery_threshold: float = RUNG_MASTERY_THRESHOLD
 
 
 def evaluate_lrffc(
@@ -116,7 +118,7 @@ def evaluate_lrffc(
             if len(cue_map) >= spec.cues_per_item
             and all((sum(hits) / len(hits)) >= mastery_threshold for hits in cue_map.values())
         )
-        passed = mastered_items >= spec.target_items
+        passed = passes_rung(mastered_items, spec.target_items)
         if passed:
             highest_passed = spec.rung
 

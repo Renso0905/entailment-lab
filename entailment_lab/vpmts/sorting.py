@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Protocol, Sequence
 
+from entailment_lab.mastery import RUNG_MASTERY_THRESHOLD, passes_rung
 from entailment_lab.vpmts.benchmark import format_choice_array
 
 
@@ -171,6 +172,7 @@ class VpmtsSortReport:
     highest_rung_passed: VpmtsSortRung | None
     overall_item_accuracy: float
     rungs: tuple[VpmtsSortRungReport, ...]
+    rung_mastery_threshold: float = RUNG_MASTERY_THRESHOLD
 
 
 def _format_sort_prompt(
@@ -448,7 +450,7 @@ def evaluate_vpmts_sorting(
             cat: per_cat_correct[cat] / per_cat_total[cat] for cat in sorted(per_cat_total.keys())
         }
         mastered_categories = sum(1 for acc in category_accuracy.values() if acc >= mastery_threshold)
-        passed = mastered_categories >= spec.num_categories
+        passed = passes_rung(mastered_categories, spec.num_categories)
         if passed:
             highest_passed = spec.rung
 

@@ -6,6 +6,7 @@ import random
 from dataclasses import dataclass
 from typing import Protocol
 
+from entailment_lab.mastery import RUNG_MASTERY_THRESHOLD, passes_rung
 from entailment_lab.vpmts.benchmark import (
     VPMTS_RUNG_SPECS,
     VpmtsEpisode,
@@ -48,6 +49,7 @@ class VpmtsReport:
     highest_rung_passed: VpmtsRung | None
     overall_trial_accuracy: float
     rungs: tuple[RungReport, ...]
+    rung_mastery_threshold: float = RUNG_MASTERY_THRESHOLD
 
 
 def evaluate_vpmts(
@@ -101,7 +103,7 @@ def evaluate_vpmts(
         mastered_items = sum(
             1 for hits in per_item_hits.values() if (sum(hits) / len(hits)) >= mastery_threshold
         )
-        passed = mastered_items >= spec.target_items
+        passed = passes_rung(mastered_items, spec.target_items)
         if passed:
             highest_passed = spec.rung
 

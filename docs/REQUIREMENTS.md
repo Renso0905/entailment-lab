@@ -9,6 +9,14 @@
 3. **Model-agnostic plain-text benchmark** (words only, no pictures or audio) so different tokenizers (BPE, word/concept, char-to-concept) and architectures compete on identical episodes.
 4. **Always-shuffled choice arrays** so no model can exploit fixed option positions.
 
+## Rung mastery
+A rung passes when at least 80% of its items meet the existing per-item criteria.
+The item counts in the tables describe the full rung. For example, a 25-item rung
+requires 20 mastered items. Each multi-cue item must satisfy every required cue.
+Reading counts mastered letters, and sorting counts mastered categories. A
+category is mastered when its correctly placed words meet the per-category
+accuracy threshold across trials.
+
 ---
 
 ## Category 1: VP-MTS (Matching-to-Sample & Unmodeled Sorting)
