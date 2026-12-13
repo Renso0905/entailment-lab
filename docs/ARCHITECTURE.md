@@ -63,7 +63,11 @@ facts and the relation legend.
 cap takes distinct items in seeded suite order and keeps all their cues and
 repetitions. Sorting takes complete trials. Each rung records the number of
 trials run and available in that configuration. Capped results retain the
-original scorer's mastery rule, so an item-count threshold may be unreachable.
+full item targets for matching, LRFFC, intraverbal and reading. Entailment
+uses the number of distinct edges evaluated, and sorting uses the rung's
+category count. Each suite report records both the per-item `mastery_threshold`
+and the `rung_mastery_threshold` (0.80). For example, eight of ten mastered
+letters pass a reading rung.
 The pooled accuracy counts one unit per choice or generated response and one
 per sorted word. `parse_failures` counts choices defaulted to index zero and
 `sort_repairs` counts trials whose partition needed repair.

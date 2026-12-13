@@ -12,6 +12,7 @@ from entailment_lab.intraverbal.benchmark import (
     IntraverbalRung,
     IntraverbalSuite,
 )
+from entailment_lab.mastery import RUNG_MASTERY_THRESHOLD, passes_rung
 
 _WORD_RE = re.compile(r"[a-zA-Z0-9]+")
 
@@ -49,6 +50,7 @@ class IntraverbalReport:
     highest_rung_passed: IntraverbalRung | None
     overall_trial_accuracy: float
     rungs: tuple[IntraverbalRungReport, ...]
+    rung_mastery_threshold: float = RUNG_MASTERY_THRESHOLD
 
 
 def _normalize_text(text: str) -> str:
@@ -121,7 +123,7 @@ def evaluate_intraverbal(
             if len(cue_map) >= spec.cues_per_item
             and all((sum(hits) / len(hits)) >= mastery_threshold for hits in cue_map.values())
         )
-        passed = mastered >= spec.target_items
+        passed = passes_rung(mastered, spec.target_items)
         if passed:
             highest_passed = spec.rung
 

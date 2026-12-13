@@ -167,7 +167,10 @@ def test_entailment_mastery_scoring_and_diagnostic_agents() -> None:
     t_by_rung = {r.rung: r for r in trap_agent.rungs}
     assert not t_by_rung[EntailmentRung.LEVEL_2_COMBINATORIAL].passed
     assert t_by_rung[EntailmentRung.LEVEL_2_COMBINATORIAL].trap_error_rate == pytest.approx(1.0)
-    assert not t_by_rung[EntailmentRung.LEVEL_3_COMBINATORIAL].passed
+    # The same opposition traps account for a smaller share of the expanded Level 3 repertoire.
+    level_3 = t_by_rung[EntailmentRung.LEVEL_3_COMBINATORIAL]
+    assert (level_3.mastered_items, level_3.evaluated_items) == (122, 138)
+    assert level_3.passed
     assert t_by_rung[EntailmentRung.LEVEL_3_COMBINATORIAL].trap_error_rate == pytest.approx(1.0)
 
     summary = format_entailment_report(oracle)

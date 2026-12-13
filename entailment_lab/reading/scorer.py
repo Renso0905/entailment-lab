@@ -6,6 +6,7 @@ import random
 from dataclasses import dataclass
 from typing import Protocol
 
+from entailment_lab.mastery import RUNG_MASTERY_THRESHOLD, passes_rung
 from entailment_lab.reading.benchmark import (
     READING_RUNG_SPECS,
     ReadingEpisode,
@@ -46,6 +47,7 @@ class ReadingReport:
     highest_rung_passed: ReadingRung | None
     overall_trial_accuracy: float
     rungs: tuple[ReadingRungReport, ...]
+    rung_mastery_threshold: float = RUNG_MASTERY_THRESHOLD
 
 
 def evaluate_reading(
@@ -80,7 +82,7 @@ def evaluate_reading(
 
         evaluated = len(per_letter_hits)
         mastered = sum(1 for hits in per_letter_hits.values() if (sum(hits) / len(hits)) >= mastery_threshold)
-        passed = mastered >= spec.target_letters
+        passed = passes_rung(mastered, spec.target_letters)
         if passed:
             highest_passed = spec.rung
 
