@@ -5,6 +5,11 @@
 
 ```
 entailment_lab/
+  models/
+    ollama_reference.py # Local Ollama chat client and pretrained reference adapter for all six protocols
+  eval/
+    runner.py          # Suite selection, quick trials, whole-item caps and unified scoring reports
+    __main__.py        # python -m entailment_lab.eval CLI
   vpmts/
     items.py           # Concept bank (60 items across 6 domains) + word-prediction corpus
     benchmark.py       # 6-rung VP-MTS matching builder, clean/messy formatter, disjointness guard
@@ -37,7 +42,34 @@ tests/
   test_entailment.py   # Mutual & Combinatorial Entailment L1-L3 repertoire, zero-leakage, trap & scoring tests
 ```
 
+## Running the benchmarks
+
+`python -m entailment_lab.eval --agent oracle` runs the complete harness. Use
+`--agent random` for a seeded chance control. Its intraverbal responses are drawn
+from the teaching split. Select protocols with e.g. `--suites vpmts_sorting,reading`.
+
+To record a local Ollama smoke run, start the server and run the following command.
+
+```sh
+python -m entailment_lab.eval --agent ollama:qwen2.5-coder:7b --quick --max-items-per-rung 25 --output reports/qwen2.5-coder-7b-quick.json
+```
+
+Ollama scores are pretrained reference ceilings. The JSON and Markdown identify
+them with `is_pretrained_reference`. Entailment prompts retrieve facts from the
+training premises using the visible sample word. `--no-premises` omits these
+facts and the relation legend.
+
+`--quick` uses one repetition per cue, edge, letter or sorting rung. The optional
+cap takes distinct items in seeded suite order and keeps all their cues and
+repetitions. Sorting takes complete trials. Each rung records the number of
+trials run and available in that configuration. Capped results retain the
+original scorer's mastery rule, so an item-count threshold may be unreachable.
+The pooled accuracy counts one unit per choice or generated response and one
+per sorted word. `parse_failures` counts choices defaulted to index zero and
+`sort_repairs` counts trials whose partition needed repair.
+
 ## Quality Control
+
 - CI is delegated to `Renso0905/ai-factory/.github/workflows/project-ci.yml@v1` via `.github/workflows/ci.yml`.
 - With `pyproject.toml` present, `factory / quality` automatically runs Node checks plus Python `ruff check .` and `pytest`.
 - `factory / policy` validates repository standards and security rules directly from `ai-factory@v1`.

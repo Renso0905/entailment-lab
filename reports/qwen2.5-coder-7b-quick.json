@@ -1,0 +1,695 @@
+{
+  "agent": "ollama:qwen2.5-coder:7b",
+  "is_pretrained_reference": true,
+  "seed": 42,
+  "quick": true,
+  "max_items_per_rung": 25,
+  "include_premises": true,
+  "scored_units": 990,
+  "correct_units": 689,
+  "overall_accuracy": 0.695959595959596,
+  "elapsed_seconds": 155.97285849999753,
+  "parse_failures": 14,
+  "sort_repairs": 2,
+  "suites": {
+    "vpmts": {
+      "agent_name": "ollama:qwen2.5-coder:7b",
+      "mastery_threshold": 0.8,
+      "passed_rungs": 2,
+      "total_rungs": 6,
+      "highest_rung_passed": "level_2a",
+      "overall_trial_accuracy": 0.4,
+      "rungs": [
+        {
+          "rung": "level_1",
+          "label": "Level 1 (10 Identical, array of 3)",
+          "target_items": 10,
+          "evaluated_items": 10,
+          "mastered_items": 10,
+          "passed": true,
+          "trial_accuracy": 1.0,
+          "item_mastery_rate": 1.0,
+          "similar_error_rate": null,
+          "identical_trap_error_rate": 0.0,
+          "trials": 10,
+          "available_trials": 10
+        },
+        {
+          "rung": "level_2a",
+          "label": "Level 2A (25 Identical, messy array of 6)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 25,
+          "passed": true,
+          "trial_accuracy": 1.0,
+          "item_mastery_rate": 1.0,
+          "similar_error_rate": null,
+          "identical_trap_error_rate": 0.0,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_2b",
+          "label": "Level 2B (10 Non-Identical, array of 5)",
+          "target_items": 10,
+          "evaluated_items": 10,
+          "mastered_items": 3,
+          "passed": false,
+          "trial_accuracy": 0.3,
+          "item_mastery_rate": 0.3,
+          "similar_error_rate": null,
+          "identical_trap_error_rate": null,
+          "trials": 10,
+          "available_trials": 10
+        },
+        {
+          "rung": "level_2c",
+          "label": "Level 2C (25 Non-Identical, messy array of 10)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 6,
+          "passed": false,
+          "trial_accuracy": 0.24,
+          "item_mastery_rate": 0.24,
+          "similar_error_rate": null,
+          "identical_trap_error_rate": null,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_2d",
+          "label": "Level 2D (25 Non-Identical, 1 similar, messy array of 10)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 2,
+          "passed": false,
+          "trial_accuracy": 0.08,
+          "item_mastery_rate": 0.08,
+          "similar_error_rate": 0.21739130434782608,
+          "identical_trap_error_rate": null,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_3",
+          "label": "Level 3 (25 Generalized Non-Identical, 3 similar, messy array of 10)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 2,
+          "passed": false,
+          "trial_accuracy": 0.08,
+          "item_mastery_rate": 0.08,
+          "similar_error_rate": 0.391304347826087,
+          "identical_trap_error_rate": null,
+          "trials": 25,
+          "available_trials": 25
+        }
+      ],
+      "is_pretrained_reference": true,
+      "elapsed_seconds": 70.81707049999386,
+      "parse_failures": 4,
+      "sort_repairs": 0
+    },
+    "vpmts_sorting": {
+      "agent_name": "ollama:qwen2.5-coder:7b",
+      "mastery_threshold": 0.8,
+      "passed_rungs": 0,
+      "total_rungs": 3,
+      "highest_rung_passed": null,
+      "overall_item_accuracy": 0.43448275862068964,
+      "rungs": [
+        {
+          "rung": "level_3a",
+          "label": "Level 3A (5 categories x 5 items = 25 words, without a model)",
+          "target_categories": 5,
+          "items_per_category": 5,
+          "mastered_categories": 3,
+          "passed": false,
+          "overall_item_accuracy": 0.68,
+          "exact_trial_rate": 0.0,
+          "category_accuracy": {
+            "animals": 0.4,
+            "clothing": 0.6,
+            "furniture": 0.8,
+            "helpers": 0.8,
+            "instruments": 0.8
+          },
+          "trials": 1,
+          "available_trials": 1
+        },
+        {
+          "rung": "level_3b",
+          "label": "Level 3B (8 categories x 5 items = 40 words, expanding categories)",
+          "target_categories": 8,
+          "items_per_category": 5,
+          "mastered_categories": 2,
+          "passed": false,
+          "overall_item_accuracy": 0.625,
+          "exact_trial_rate": 0.0,
+          "category_accuracy": {
+            "animals": 0.2,
+            "clothing": 0.6,
+            "food": 1.0,
+            "furniture": 0.4,
+            "helpers": 0.6,
+            "instruments": 0.6,
+            "tools": 1.0,
+            "vehicles": 0.6
+          },
+          "trials": 1,
+          "available_trials": 1
+        },
+        {
+          "rung": "level_3c",
+          "label": "Level 3C (10 categories x 8 items = 80 words, expanding categories and answers)",
+          "target_categories": 10,
+          "items_per_category": 8,
+          "mastered_categories": 0,
+          "passed": false,
+          "overall_item_accuracy": 0.2625,
+          "exact_trial_rate": 0.0,
+          "category_accuracy": {
+            "animals": 0.125,
+            "clothing": 0.375,
+            "drinks": 0.375,
+            "food": 0.375,
+            "furniture": 0.25,
+            "helpers": 0.25,
+            "instruments": 0.375,
+            "kitchen": 0.25,
+            "tools": 0.125,
+            "vehicles": 0.125
+          },
+          "trials": 1,
+          "available_trials": 1
+        }
+      ],
+      "is_pretrained_reference": true,
+      "elapsed_seconds": 5.314271700015524,
+      "parse_failures": 0,
+      "sort_repairs": 2
+    },
+    "lrffc": {
+      "agent_name": "ollama:qwen2.5-coder:7b",
+      "format_mode": "progressive_with_book",
+      "mastery_threshold": 0.8,
+      "passed_rungs": 2,
+      "total_rungs": 9,
+      "highest_rung_passed": "level_2b",
+      "overall_trial_accuracy": 0.8575757575757575,
+      "rungs": [
+        {
+          "rung": "level_2a",
+          "label": "Level 2A (5 food/drink fill-ins, array of 5 with 4 non-food/non-drink)",
+          "target_items": 5,
+          "evaluated_items": 5,
+          "mastered_items": 5,
+          "passed": true,
+          "trial_accuracy": 1.0,
+          "item_mastery_rate": 1.0,
+          "accuracy_by_ffc": {
+            "function": 1.0
+          },
+          "accuracy_by_presentation": {
+            "clean": 1.0
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": null,
+          "trials": 5,
+          "available_trials": 5
+        },
+        {
+          "rung": "level_2b",
+          "label": "Level 2B (25 LRFFC fill-in statements, array of 8)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 25,
+          "passed": true,
+          "trial_accuracy": 1.0,
+          "item_mastery_rate": 1.0,
+          "accuracy_by_ffc": {
+            "function": 1.0,
+            "class": 1.0,
+            "feature": 1.0
+          },
+          "accuracy_by_presentation": {
+            "clean": 1.0
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": null,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_2c",
+          "label": "Level 2C (25 verb-noun what/which/who questions, array of 10 or book passage)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 23,
+          "passed": false,
+          "trial_accuracy": 0.92,
+          "item_mastery_rate": 0.92,
+          "accuracy_by_ffc": {
+            "function": 0.9565217391304348,
+            "feature": 0.5
+          },
+          "accuracy_by_presentation": {
+            "messy": 0.9230769230769231,
+            "passage": 0.9166666666666666
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": null,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_2d",
+          "label": "Level 2D (25 items x 3 independent Function/Feature/Class statements, array of 10)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 12,
+          "passed": false,
+          "trial_accuracy": 0.8266666666666667,
+          "item_mastery_rate": 0.48,
+          "accuracy_by_ffc": {
+            "feature": 1.0,
+            "class": 0.48,
+            "function": 1.0
+          },
+          "accuracy_by_presentation": {
+            "messy": 0.8266666666666667
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": null,
+          "trials": 75,
+          "available_trials": 75
+        },
+        {
+          "rung": "level_3a",
+          "label": "Level 3A (25 WH-questions, array of 10 with 3 similar distractors)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 24,
+          "passed": false,
+          "trial_accuracy": 0.96,
+          "item_mastery_rate": 0.96,
+          "accuracy_by_ffc": {
+            "function": 0.96
+          },
+          "accuracy_by_presentation": {
+            "messy": 0.96
+          },
+          "similar_error_rate": 0.0,
+          "partial_match_error_rate": null,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_3b",
+          "label": "Level 3B (25 2-component LRFFC tasks from book passage, array of 10)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 8,
+          "passed": false,
+          "trial_accuracy": 0.32,
+          "item_mastery_rate": 0.32,
+          "accuracy_by_ffc": {
+            "feature": 0.32
+          },
+          "accuracy_by_presentation": {
+            "passage": 0.32
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": 0.5294117647058824,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_3c",
+          "label": "Level 3C (25 3-component WH-questions from book passage, array of 10)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 23,
+          "passed": false,
+          "trial_accuracy": 0.92,
+          "item_mastery_rate": 0.92,
+          "accuracy_by_ffc": {
+            "feature": 0.92
+          },
+          "accuracy_by_presentation": {
+            "passage": 0.92
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": 1.0,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_3e",
+          "label": "Level 3E (25 topics x 4 rotating LRFFC questions from book passage, array of 10)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 19,
+          "passed": false,
+          "trial_accuracy": 0.92,
+          "item_mastery_rate": 0.76,
+          "accuracy_by_ffc": {
+            "feature": 0.9523809523809523,
+            "function": 0.9056603773584906,
+            "class": 0.9230769230769231
+          },
+          "accuracy_by_presentation": {
+            "passage": 0.92
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": 0.625,
+          "trials": 100,
+          "available_trials": 100
+        },
+        {
+          "rung": "level_3f",
+          "label": "Level 3F (1000 distinct accumulated LRFFC responses, array of 10)",
+          "target_items": 1000,
+          "evaluated_items": 25,
+          "mastered_items": 21,
+          "passed": false,
+          "trial_accuracy": 0.84,
+          "item_mastery_rate": 0.84,
+          "accuracy_by_ffc": {
+            "feature": 1.0,
+            "class": 0.6363636363636364,
+            "function": 1.0
+          },
+          "accuracy_by_presentation": {
+            "messy": 0.84
+          },
+          "similar_error_rate": null,
+          "partial_match_error_rate": null,
+          "trials": 25,
+          "available_trials": 1000
+        }
+      ],
+      "is_pretrained_reference": true,
+      "elapsed_seconds": 37.621764000010444,
+      "parse_failures": 10,
+      "sort_repairs": 0
+    },
+    "intraverbal": {
+      "agent_name": "ollama:qwen2.5-coder:7b",
+      "mastery_threshold": 0.8,
+      "passed_rungs": 3,
+      "total_rungs": 8,
+      "highest_rung_passed": "level_3c",
+      "overall_trial_accuracy": 0.7333333333333333,
+      "rungs": [
+        {
+          "rung": "level_2a",
+          "label": "Level 2A (10 fun/song/social/sound fill-in phrases)",
+          "target_items": 10,
+          "evaluated_items": 10,
+          "mastered_items": 10,
+          "passed": true,
+          "trial_accuracy": 1.0,
+          "item_mastery_rate": 1.0,
+          "avg_response_words": 3.5,
+          "trials": 10,
+          "available_trials": 10
+        },
+        {
+          "rung": "level_2b",
+          "label": "Level 2B (25 non-song everyday fill-in phrases)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 19,
+          "passed": false,
+          "trial_accuracy": 0.76,
+          "item_mastery_rate": 0.76,
+          "avg_response_words": 2.28,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_2c",
+          "label": "Level 2C (25 non-personal what questions)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 22,
+          "passed": false,
+          "trial_accuracy": 0.88,
+          "item_mastery_rate": 0.88,
+          "avg_response_words": 2.04,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_2d",
+          "label": "Level 2D (25 non-personal who/where questions)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 13,
+          "passed": false,
+          "trial_accuracy": 0.52,
+          "item_mastery_rate": 0.52,
+          "avg_response_words": 4.4,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_3a",
+          "label": "Level 3A (300 distinct accumulated intraverbal responses)",
+          "target_items": 300,
+          "evaluated_items": 25,
+          "mastered_items": 5,
+          "passed": false,
+          "trial_accuracy": 0.2,
+          "item_mastery_rate": 0.2,
+          "avg_response_words": 2.12,
+          "trials": 25,
+          "available_trials": 300
+        },
+        {
+          "rung": "level_3b",
+          "label": "Level 3B (25 short book passages 15+ words x 2 comprehension questions)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 25,
+          "passed": true,
+          "trial_accuracy": 1.0,
+          "item_mastery_rate": 1.0,
+          "avg_response_words": 2.96,
+          "trials": 50,
+          "available_trials": 50
+        },
+        {
+          "rung": "level_3c",
+          "label": "Level 3C (25 event/story descriptions with 8+ words)",
+          "target_items": 25,
+          "evaluated_items": 25,
+          "mastered_items": 25,
+          "passed": true,
+          "trial_accuracy": 1.0,
+          "item_mastery_rate": 1.0,
+          "avg_response_words": 21.04,
+          "trials": 25,
+          "available_trials": 25
+        },
+        {
+          "rung": "level_3d",
+          "label": "Level 3D (10 non-personal topics x 4 rotating WH questions)",
+          "target_items": 10,
+          "evaluated_items": 10,
+          "mastered_items": 0,
+          "passed": false,
+          "trial_accuracy": 0.525,
+          "item_mastery_rate": 0.0,
+          "avg_response_words": 2.45,
+          "trials": 40,
+          "available_trials": 40
+        }
+      ],
+      "is_pretrained_reference": true,
+      "elapsed_seconds": 21.728222699981416,
+      "parse_failures": 0,
+      "sort_repairs": 0
+    },
+    "reading": {
+      "agent_name": "ollama:qwen2.5-coder:7b",
+      "mastery_threshold": 0.8,
+      "passed_rungs": 0,
+      "total_rungs": 2,
+      "highest_rung_passed": null,
+      "overall_trial_accuracy": 0.85,
+      "rungs": [
+        {
+          "rung": "level_3a",
+          "label": "Level 3A (10 uppercase letters, array of 5)",
+          "target_letters": 10,
+          "evaluated_letters": 10,
+          "mastered_letters": 8,
+          "passed": false,
+          "trial_accuracy": 0.8,
+          "letter_mastery_rate": 0.8,
+          "trials": 10,
+          "available_trials": 10
+        },
+        {
+          "rung": "level_3b",
+          "label": "Level 3B (10 lowercase letters, array of 5)",
+          "target_letters": 10,
+          "evaluated_letters": 10,
+          "mastered_letters": 9,
+          "passed": false,
+          "trial_accuracy": 0.9,
+          "letter_mastery_rate": 0.9,
+          "trials": 10,
+          "available_trials": 10
+        }
+      ],
+      "is_pretrained_reference": true,
+      "elapsed_seconds": 1.9991774999944028,
+      "parse_failures": 0,
+      "sort_repairs": 0
+    },
+    "entailment": {
+      "agent_name": "ollama:qwen2.5-coder:7b",
+      "mastery_threshold": 0.8,
+      "passed_rungs": 0,
+      "total_rungs": 6,
+      "highest_rung_passed": null,
+      "overall_trial_accuracy": 0.7533333333333333,
+      "rungs": [
+        {
+          "rung": "level_1_mutual",
+          "label": "Level 1 Mutual (Coordination reverse, clean array of 4)",
+          "entailment_kind": "mutual",
+          "evaluated_items": 25,
+          "mastered_items": 22,
+          "passed": false,
+          "trial_accuracy": 0.88,
+          "item_mastery_rate": 0.88,
+          "accuracy_by_frame": {
+            "coordination": 0.88
+          },
+          "accuracy_by_hop": {
+            "1": 0.88
+          },
+          "trap_error_rate": null,
+          "trials": 25,
+          "available_trials": 38
+        },
+        {
+          "rung": "level_1_combinatorial",
+          "label": "Level 1 Combinatorial (Coordination 2-hop A<->C, clean array of 4)",
+          "entailment_kind": "combinatorial",
+          "evaluated_items": 25,
+          "mastered_items": 21,
+          "passed": false,
+          "trial_accuracy": 0.84,
+          "item_mastery_rate": 0.84,
+          "accuracy_by_frame": {
+            "coordination": 0.84
+          },
+          "accuracy_by_hop": {
+            "2": 0.84
+          },
+          "trap_error_rate": null,
+          "trials": 25,
+          "available_trials": 38
+        },
+        {
+          "rung": "level_2_mutual",
+          "label": "Level 2 Mutual (Coord + Comp + Opp reverse/inverse, messy array of 6)",
+          "entailment_kind": "mutual",
+          "evaluated_items": 25,
+          "mastered_items": 18,
+          "passed": false,
+          "trial_accuracy": 0.72,
+          "item_mastery_rate": 0.72,
+          "accuracy_by_frame": {
+            "coordination": 0.5833333333333334,
+            "comparative": 0.7142857142857143,
+            "opposition": 1.0
+          },
+          "accuracy_by_hop": {
+            "1": 0.72
+          },
+          "trap_error_rate": null,
+          "trials": 25,
+          "available_trials": 74
+        },
+        {
+          "rung": "level_2_combinatorial",
+          "label": "Level 2 Combinatorial (Coord + Comp + Opp 2-hop + double-opp->same, messy array of 6)",
+          "entailment_kind": "combinatorial",
+          "evaluated_items": 25,
+          "mastered_items": 18,
+          "passed": false,
+          "trial_accuracy": 0.72,
+          "item_mastery_rate": 0.72,
+          "accuracy_by_frame": {
+            "comparative": 0.8888888888888888,
+            "coordination": 0.8888888888888888,
+            "opposition": 0.2857142857142857
+          },
+          "accuracy_by_hop": {
+            "2": 0.72
+          },
+          "trap_error_rate": 0.7142857142857143,
+          "trials": 25,
+          "available_trials": 74
+        },
+        {
+          "rung": "level_3_mutual",
+          "label": "Level 3 Mutual (All 5 frames reverse/inverse, messy array of 8)",
+          "entailment_kind": "mutual",
+          "evaluated_items": 25,
+          "mastered_items": 18,
+          "passed": false,
+          "trial_accuracy": 0.72,
+          "item_mastery_rate": 0.72,
+          "accuracy_by_frame": {
+            "temporal": 0.625,
+            "coordination": 0.7142857142857143,
+            "hierarchical": 1.0,
+            "opposition": 1.0,
+            "comparative": 0.5
+          },
+          "accuracy_by_hop": {
+            "1": 0.72
+          },
+          "trap_error_rate": null,
+          "trials": 25,
+          "available_trials": 122
+        },
+        {
+          "rung": "level_3_combinatorial",
+          "label": "Level 3 Combinatorial (All 5 frames 2-hop & 3-hop chains, messy array of 8)",
+          "entailment_kind": "combinatorial",
+          "evaluated_items": 25,
+          "mastered_items": 16,
+          "passed": false,
+          "trial_accuracy": 0.64,
+          "item_mastery_rate": 0.64,
+          "accuracy_by_frame": {
+            "comparative": 1.0,
+            "coordination": 0.3333333333333333,
+            "opposition": 0.0,
+            "hierarchical": 1.0,
+            "temporal": 0.7
+          },
+          "accuracy_by_hop": {
+            "2": 0.5789473684210527,
+            "3": 0.8333333333333334
+          },
+          "trap_error_rate": 0.2222222222222222,
+          "trials": 25,
+          "available_trials": 138
+        }
+      ],
+      "is_pretrained_reference": true,
+      "elapsed_seconds": 18.492334400012624,
+      "parse_failures": 0,
+      "sort_repairs": 0
+    }
+  }
+}
